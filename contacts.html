@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Форма обратной связи Леонида Герасимова">
+    <title>Обратная связь — Леонид Герасимов</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        form > p:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
+        fieldset p { margin-top: 14px; }
+        #rating { vertical-align: middle; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Обратная связь</h1>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="enrollment.html">Поступление в НИУ ВШЭ</a>
+        <a href="contacts.html" aria-current="page">Обратная связь</a>
+    </nav>
+</header>
+<main>
+    <noscript><p><mark>Без JavaScript значение оценки рядом с ползунком не обновляется, но форма работает.</mark></p></noscript>
+    <section>
+        <h2>Написать Леониду</h2>
+        <p>Есть вопрос об учёбе в НИУ ВШЭ, о работе аналитиком или идея для сотрудничества? Заполните форму.</p>
+        <form action="contacts.html" method="get">
+            <fieldset>
+                <legend>Ваши контакты</legend>
+                <div>
+                    <label for="name">Ваше имя:</label>
+                    <input type="text" id="name" name="name" placeholder="Как вас зовут?" required>
+                </div>
+                <div>
+                    <label for="phone">Телефон (необязательно):</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+                </div>
+                <div>
+                    <label for="email">Электронная почта:</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                </div>
+                <div>
+                    <label for="city">Город:</label>
+                    <input type="text" id="city" name="city" list="city-list" placeholder="Выберите или введите">
+                    <datalist id="city-list">
+                        <option value="Москва">
+                        <option value="Санкт-Петербург">
+                        <option value="Казань">
+                        <option value="Нижний Новгород">
+                    </datalist>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>О вашем обращении</legend>
+                <p>С чем вы пришли?</p>
+                <label><input type="radio" name="purpose" value="study" checked> Хочу узнать про учёбу в НИУ ВШЭ</label><br>
+                <label><input type="radio" name="purpose" value="career"> Интересует карьера в аналитике</label><br>
+                <label><input type="radio" name="purpose" value="other"> Другое</label>
+                <p>
+                    <label for="topic">Тема:</label>
+                    <select id="topic" name="topic">
+                        <optgroup label="Учёба">
+                            <option value="program">Программа «Прикладная математика»</option>
+                            <option value="courses">Дисциплины и курсы</option>
+                        </optgroup>
+                        <optgroup label="Работа">
+                            <option value="analytics">Продуктовая аналитика</option>
+                            <option value="ml">Машинное обучение и A/B-тесты</option>
+                        </optgroup>
+                        <optgroup label="Другое">
+                            <option value="site">Отзыв о сайте</option>
+                            <option value="misc">Другой вопрос</option>
+                        </optgroup>
+                    </select>
+                </p>
+                <p>
+                    <label for="date">Удобная дата для ответа:</label>
+                    <input type="date" id="date" name="date">
+                </p>
+                <p>
+                    <label for="rating">Оценка сайта:</label>
+                    <input type="range" id="rating" name="rating" min="1" max="5" value="3">
+                    <output id="rating-out" for="rating">3</output> из 5
+                </p>
+                <p>
+                    <label for="message">Сообщение:</label><br>
+                    <textarea id="message" name="message" rows="6" cols="45" placeholder="Введите ваше сообщение" required></textarea>
+                </p>
+                <p>
+                    <label><input type="checkbox" name="consent" required> Я согласен на обработку введённых данных</label>
+                </p>
+            </fieldset>
+            <p>
+                <button type="submit">Отправить</button>
+                <button type="reset" style="background-color: #718096;">Очистить</button>
+            </p>
+        </form>
+    </section>
+    <aside>
+        <h2>Другие способы связи</h2>
+        <ul>
+            <li><a href="mailto:lagerasimov@mail.ru">Написать на почту</a></li>
+            <li><a href="https://t.me/lagerasimov" target="_blank" rel="noopener">Написать в Telegram</a></li>
+        </ul>
+    </aside>
+</main>
+<footer><p><small>© 2026. Леонид Герасимов.</small></p></footer>
+<script src="script.js"></script>
+</body>
+</html>

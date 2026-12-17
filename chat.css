@@ -1,0 +1,64 @@
+#map {
+    height: 360px;
+    border: 3px solid #111;
+    margin-bottom: 12px;
+    z-index: 0;
+}
+
+#map .ol-control button { transform: none; box-shadow: none; padding: 0; }
+#miem-marker {
+    background: white;
+    color: #111;
+    padding: 6px 10px;
+    border: 2px solid #111;
+    white-space: pre;
+    text-align: center;
+    font: bold 13px/1.5 Arial, sans-serif;
+    pointer-events: none;
+}
+
+#miem-marker::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 10px solid transparent;
+    border-top-color: #111;
+}
+#map a::after { content: none; }
+#map a { text-decoration: none; }
+
+#chat, #campus { scroll-margin-top: 190px; }
+
+#messages {
+    height: 260px;
+    overflow-y: auto;
+    background: white;
+    padding: 14px;
+    border: 3px solid #111;
+}
+
+#messages p {
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: #fff2a8;
+    border: 2px solid #111;
+    box-shadow: 3px 3px #111;
+    overflow-wrap: anywhere;
+}
+
+#messages .mine { background: #c8f7dc; margin-left: auto; }
+#messages audio { display: block; width: 280px; max-width: 100%; margin: 0; }
+#chat-form { display: flex; flex-wrap: wrap; gap: 12px; }
+#message { flex: 1 1 215px; min-width: 0; }
+#chat-form button { padding: 8px 12px; font-size: .9rem; }
+#cancel[hidden] { display: none; }
+#status { margin-top: 10px; }
+@media (max-width: 700px) {
+    #chat, #campus { scroll-margin-top: 12px; }
+    #chat-form > * { flex: 1 1 100%; }
+    #message { flex-basis: 100%; }
+}

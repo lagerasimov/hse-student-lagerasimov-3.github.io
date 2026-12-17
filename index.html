@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Персональная страница Леонида Герасимова, студента МИЭМ НИУ ВШЭ">
+    <title>Леонид Герасимов - студент НИУ ВШЭ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        #about > p:first-of-type { font-size: 1.05rem; }
+        #work code { font-weight: bold; }
+        .timeline { position: relative; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css">
+    <link rel="stylesheet" href="chat.css?v=3">
+    <script defer src="https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js"></script>
+</head>
+<body>
+<header>
+    <h1>Леонид Герасимов — студент НИУ ВШЭ</h1>
+    <nav>
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="enrollment.html">Поступление в НИУ ВШЭ</a>
+        <a href="contacts.html">Обратная связь</a>
+    </nav>
+</header>
+
+<main>
+    <noscript><p><mark>Для работы чата, карты и окна «О странице» нужен включённый JavaScript.</mark></p></noscript>
+
+    <section id="about">
+        <h2>Обо мне</h2>
+        <p>
+            Меня зовут Леонид Герасимов. Я учусь на 4 курсе образовательной программы
+            <em>«Прикладная математика»</em> в
+            <abbr title="Московский институт электроники и математики им. А.Н. Тихонова">МИЭМ</abbr>
+            НИУ ВШЭ.
+        </p>
+        <p>
+            Учебная группа: <span class="mark">БПМ231</span>.<br>
+            Год поступления: <time datetime="2023">2023</time>.
+        </p>
+        <p><button type="button" id="open-dialog">О странице</button></p>
+        <dialog id="about-dialog">
+            <h2>О странице</h2>
+            <p>Это личная страница студента НИУ ВШЭ: здесь я рассказываю об учёбе, работе аналитиком и своих увлечениях. Абитуриентам пригодится вкладка «Поступление в НИУ ВШЭ», а если хотите о чём-то спросить, загляните во вкладку «Обратная связь».</p>
+            <button type="button" id="close-dialog">Закрыть</button>
+        </dialog>
+    </section>
+
+    <section id="work">
+        <h2>Работа и профессиональные навыки</h2>
+        <p>
+            Параллельно с учёбой я работаю продуктовым аналитиком в Т-Банке
+            в команде развития продаж среднего и крупного бизнеса.
+        </p>
+        <h3>Мои навыки</h3>
+        <h5>Языки и базы данных</h5>
+        <ul>
+            <li>Программирую на <code>Python</code> для анализа данных.</li>
+            <li>Работаю с базами данных на <code>SQL</code>.</li>
+        </ul>
+        <h5>Аналитика</h5>
+        <ul>
+            <li>Применяю математический и программный аппарат для построения ML-моделей.</li>
+            <li>Провожу A/B-тесты и интерпретирую их результаты.</li>
+        </ul>
+        <h6>Примечание</h6>
+        <p class="note">Список навыков пополняется по мере практики.</p>
+    </section>
+
+    <section id="courses">
+        <h2>Самые полезные дисциплины</h2>
+        <p>Курсы, которые дали мне самую прочную основу. В таблице показано, где именно я использую их в работе.</p>
+        <table>
+            <caption>Применение дисциплин в работе аналитика</caption>
+            <thead>
+                <tr>
+                    <th rowspan="2" scope="col">Дисциплина</th>
+                    <th rowspan="2" scope="col">Курс</th>
+                    <th colspan="3" scope="colgroup">Где использую в работе</th>
+                </tr>
+                <tr>
+                    <th scope="col">SQL и данные</th>
+                    <th scope="col">ML-модели</th>
+                    <th scope="col">A/B-тесты</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Математический анализ</th>
+                    <td class="mark">1–2</td><td class="mark">-</td><td class="mark">●</td><td class="mark">○</td>
+                </tr>
+                <tr>
+                    <th scope="row">Теория вероятностей и математическая статистика</th>
+                    <td class="mark">2</td><td class="mark">○</td><td class="mark">●</td><td class="mark">●</td>
+                </tr>
+                <tr>
+                    <th scope="row">Базы данных</th>
+                    <td class="mark">3</td><td class="mark">●</td><td class="mark">○</td><td class="mark">-</td>
+                </tr>
+                <tr>
+                    <th scope="row">Анализ данных и машинное обучение</th>
+                    <td class="mark">3</td><td class="mark">○</td><td class="mark">●</td><td class="mark">●</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr><th scope="row" colspan="2">Всего дисциплин</th><td class="mark" colspan="3"><data value="4">4</data></td></tr>
+            </tfoot>
+        </table>
+        <p class="note"><small>● — использую постоянно, ○ — использую время от времени, «-» — почти не использую.</small></p>
+    </section>
+
+    <section>
+        <h2>Куда я двигаюсь</h2>
+        <p>
+            Я хочу продолжать развиваться в сфере аналитики: видеть за цифрами реальные процессы,
+            находить в данных закономерности и превращать их в решения, которые делают продукт
+            лучше, а бизнес — эффективнее. Мне интересно уходить глубже в машинное обучение
+            и работать над задачами, где модели помогают принимать более точные и осознанные решения.
+        </p>
+        <figure class="timeline">
+            <object data="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 100' width='500' height='100'%3E%3Crect width='500' height='100' fill='%23ecf0f1'/%3E%3Cline x1='70' y1='35' x2='430' y2='35' stroke='%237f8c8d' stroke-width='3'/%3E%3Ccircle cx='70' cy='35' r='9' fill='%233498db'/%3E%3Ccircle cx='250' cy='35' r='9' fill='%233498db'/%3E%3Ccircle cx='430' cy='35' r='9' fill='%23e74c3c'/%3E%3Cg font-size='14' text-anchor='middle' fill='%232c3e50'%3E%3Ctext x='70' y='65'%3E2023%3C/text%3E%3Ctext x='70' y='85'%3EПоступил в МИЭМ%3C/text%3E%3Ctext x='250' y='65'%3EСейчас%3C/text%3E%3Ctext x='250' y='85'%3E4 курс, аналитик%3C/text%3E%3Ctext x='430' y='65'%3EДальше%3C/text%3E%3Ctext x='430' y='85'%3EГлубже в ML%3C/text%3E%3C/g%3E%3C/svg%3E"
+                type="image/svg+xml" width="500" height="100" style="max-width: 100%;">
+                Мой путь: 2023 — поступил в МИЭМ, сейчас — 4 курс и работа аналитиком, дальше — глубже в ML.
+            </object>
+            <figcaption>Мой путь: от поступления к машинному обучению</figcaption>
+        </figure>
+    </section>
+
+    <section id="hobby">
+        <h2>Чем я занимаюсь в свободное время</h2>
+        <dl>
+            <dt><strong>Бег</strong></dt>
+            <dd>Пробежал 5 марафонов, один из последних — Московский марафон.</dd>
+            <dt><strong>Видеомонтаж</strong></dt>
+            <dd>Люблю монтировать видеоролики: это хороший способ отвлечься и поработать творчески.</dd>
+            <dt><strong>Российские сериалы</strong></dt>
+            <dd>Смотрю их, чтобы расслабиться после учёбы и работы.</dd>
+            <dt><strong>Музыка</strong></dt>
+            <dd>Я меломан и люблю открывать для себя новые песни. Особенно нравится исполнительница Maybe Baby (Мэйби Бэйби).</dd>
+        </dl>
+        <figure>
+            <figcaption>Одна из любимых песен: Maybe Baby — «Биониклы»</figcaption>
+            <embed src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' width='120' height='60'%3E%3Crect width='120' height='60' fill='%232c3e50'/%3E%3Cg fill='%233498db'%3E%3Crect x='15' y='25' width='10' height='25'/%3E%3Crect x='35' y='10' width='10' height='40'/%3E%3Crect x='55' y='20' width='10' height='30'/%3E%3Crect x='75' y='5' width='10' height='45'/%3E%3Crect x='95' y='30' width='10' height='20'/%3E%3C/g%3E%3C/svg%3E"
+                type="image/svg+xml" width="120" height="60" aria-hidden="true">
+            <audio controls preload="none">
+                <source src="maybe-baby.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+            </audio>
+            <p class="note"><small>Не играет? Послушайте в <a href="https://music.yandex.ru/artist/6019372" target="_blank" rel="noopener">Яндекс Музыке</a>.</small></p>
+        </figure>
+    </section>
+
+    <section>
+        <h2>Что мне дала Вышка</h2>
+        <p>Университет дал мне не только знания, но и качества, которые пригодятся в любой профессии.</p>
+        <ol>
+            <li><strong>Системное мышление.</strong> Умение видеть задачу целиком и разбивать её на понятные шаги.</li>
+            <li><strong>Самоорганизация.</strong> Умение расставлять приоритеты и держать баланс между учёбой и работой.</li>
+            <li><strong>Командность.</strong> Опыт совместных проектов, где важны договорённости и ответственность.</li>
+            <li><strong>Любознательность.</strong> Привычка постоянно учиться и разбираться в новом.</li>
+            <li><strong>Критическое мышление.</strong> Привычка проверять выводы на данных.</li>
+        </ol>
+    </section>
+
+    <section id="chat">
+        <h2>Чат с Леонидом</h2>
+        <p>Это виртуальный чат. Ответы автоматические, а переписка и записи исчезнут после обновления страницы.</p>
+        <div id="messages" role="log" aria-label="Переписка" tabindex="0">
+            <p>Привет! Можешь спросить меня про учёбу, работу или марафоны.</p>
+        </div>
+        <form id="chat-form">
+            <input id="message" type="text" aria-label="Сообщение" placeholder="Напиши сообщение…" maxlength="1000" autocomplete="off" required>
+            <button type="submit">Отправить</button>
+            <button type="button" id="record">Записать голосовое</button>
+            <button type="button" id="cancel" hidden>Отменить</button>
+        </form>
+        <div id="status" role="status"></div>
+    </section>
+
+    <section id="campus">
+        <h2>МИЭМ на карте</h2>
+        <p>Мой учебный корпус — МИЭМ НИУ ВШЭ, Москва, ул. Таллинская, 34.</p>
+        <div id="map" tabindex="0" aria-label="Карта района Строгино"></div>
+        <a href="https://www.openstreetmap.org/?mlat=55.8033&amp;mlon=37.4097#map=17/55.8033/37.4097">Открыть в OpenStreetMap</a>
+    </section>
+</main>
+
+<footer><p><small>© 2026. Леонид Герасимов.</small></p></footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
